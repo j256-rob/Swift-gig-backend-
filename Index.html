@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWIFT-GIG</title>
+<style>
+body{font-family:Arial;background:#0f0f0f;color:white;padding:20px}
+.card{background:#1e1e1e;padding:15px;border-radius:12px;margin-bottom:12px}
+button{background:#FFCC00;color:black;border:none;padding:12px 20px;border-radius:8px;font-weight:bold;width:100%}
+input{width:100%;padding:12px;border-radius:8px;border:none;margin:8px 0}
+h1{color:#FFCC00}
+</style>
+</head>
+<body>
+<h1>⚡ SWIFT-GIG</h1>
+<p>Backend: <span id="status">Checking...</span></p>
+
+<input id="phone" placeholder="Enter MTN Number e.g 077xxxxxxx">
+<div class="card">
+<h3>🔥 Clean a House - 25,000 UGX</h3>
+<button onclick="pay(25000,'Clean House')">Pay with MTN</button>
+</div>
+<div class="card">
+<h3>🚀 Deliver Package - 15,000 UGX</h3>
+<button onclick="pay(15000,'Deliver Package')">Pay with MTN</button>
+</div>
+<div class="card">
+<h3>💻 Fix Phone - 30,000 UGX</h3>
+<button onclick="pay(30000,'Fix Phone')">Pay with MTN</button>
+</div>
+<p id="result"></p>
+
+<script>
+const API = "https://swift-gig-backend.onrender.com";
+fetch(API+"/api/health").then(r=>r.json()).then(d=>{
+  document.getElementById('status').innerText = d.ok ? "✅ CONNECTED LIVE" : "❌ OFFLINE";
+});
+async function pay(amount, gig){
+  const phone = document.getElementById('phone').value;
+  if(!phone){ alert("Enter phone first bro"); return; }
+  document.getElementById('result').innerText = "Sending request...";
+  const res = await fetch(API+"/api/pay/mtn",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({phone, amount, gig})
+  });
+  const data = await res.json();
+  document.getElementById('result').innerText = "✅ " + data.message + " | Ref: " + data.ref;
+}
+</script>
+</body>
+</html>
