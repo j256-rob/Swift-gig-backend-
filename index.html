@@ -2,110 +2,268 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SWIFT-GIG - One App, Every Service</title>
-<meta name="theme-color" content="#0F172A">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SWIFT-GIG — Work, Services & Commerce</title>
+<meta name="theme-color" content="#0B1220">
+<meta name="description" content="SWIFT-GIG: Jobs, CV builder, verified services, marketplace and wallet. 5% only when you benefit.">
 <style>
-*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}body{margin:0;background:#F7F8FA;color:#111;padding-bottom:100px}.hidden{display:none!important}
-.top{position:sticky;top:0;z-index:100;background:#0F172A;color:#fff;padding:14px 16px}.logo{font-size:22px;font-weight:900}.pill{background:#00B04F;padding:5px 10px;border-radius:100px;font-size:11px;font-weight:800}
-.card{background:#fff;margin:12px;border-radius:20px;padding:16px;box-shadow:0 4px 20px rgba(0,0,0,.04)}input,select,textarea{width:100%;padding:13px;margin:6px 0;border:1.5px solid #E2E8F0;border-radius:12px;background:#F8FAFC;font-size:14px}button{padding:13px;border:0;border-radius:12px;font-weight:800;cursor:pointer;width:100%;margin:5px 0}.g{background:#00B04F;color:#fff}.d{background:#0F172A;color:#fff}.y{background:#FFC107}.small{font-size:12px;color:#64748B}.center{text-align:center}
-.walletCard{background:linear-gradient(135deg,#0F172A,#00B04F);margin:12px;border-radius:24px;padding:20px;color:#fff}.walletCard h1{font-size:30px;margin:4px 0}
-.deptGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.dept{background:#F8FAFC;border-radius:18px;padding:14px 6px;text-align:center;cursor:pointer}.dept div{font-size:26px}.dept b{font-size:12px;display:block}.dept span{font-size:10px;color:#64748B}
-.job{border:1px solid #F1F5F9;border-radius:16px;padding:14px;margin-bottom:10px}.safeBox{background:#ECFDF5;border:1px solid #00B04F;border-radius:12px;padding:12px;font-size:12px;line-height:1.6}.trackBar{display:flex;gap:6px;margin:10px 0}.trackStep{flex:1;text-align:center;font-size:11px;padding:8px 2px;border-radius:10px;background:#F1F5F9}.trackStep.on{background:#00B04F;color:#fff;font-weight:800}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #E2E8F0;padding:8px 4px 14px;z-index:100;max-width:600px;margin:0 auto;border-radius:20px 20px 0 0}.nav div{flex:1;text-align:center;font-size:11px;font-weight:700;color:#94A3B8;cursor:pointer}.nav div.active{color:#0F172A}.nav div span{font-size:20px}
-.langRow{display:flex;gap:8px}.langRow button{flex:1;padding:10px;font-size:12px}
-@media(min-width:768px){.deptGrid{grid-template-columns:repeat(5,1fr)}}
+:root{--bg:#F2F4F7;--card:#FFFFFF;--ink:#0B1220;--muted:#64748B;--line:#E6EAF0;--brand:#0B1220;--green:#00A651;--green2:#00C853;--amber:#F5A623;--orange:#FF6B35;--violet:#6D28D9;--radius:18px;--shadow:0 8px 28px rgba(11,18,32,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:96px;-webkit-font-smoothing:antialiased}
+a{color:inherit}.hidden{display:none!important}
+.container{max-width:640px;margin:0 auto;padding:0 14px}
+.top{position:sticky;top:0;z-index:50;background:var(--brand);color:#fff;padding:14px 0 12px;border-bottom-left-radius:22px;border-bottom-right-radius:22px}
+.top-inner{max-width:640px;margin:0 auto;padding:0 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.brand{font-size:22px;font-weight:900;letter-spacing:-.5px;line-height:1;cursor:pointer}.brand em{font-style:normal;color:var(--green2)}
+.brand-sub{font-size:11px;color:#CBD5E1;margin-top:4px;letter-spacing:.4px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#12203A;border:1px solid #1E3358;color:#E2E8F0;padding:7px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.pill b{color:#FFC107}.dot{width:7px;height:7px;background:#22C55E;border-radius:50%;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+.lang{display:flex;gap:8px;margin-top:12px}.lang button{flex:1;border:0;border-radius:12px;padding:10px 6px;font-weight:700;font-size:12px;cursor:pointer;background:#16263F;color:#fff}.lang button.active{background:#fff;color:#0B1220}
+.ticker{background:#0B1220;color:#fff;overflow:hidden;white-space:nowrap;border-top:1px solid #1E3358}.ticker-track{display:inline-block;padding:8px 0;animation:tick 22s linear infinite;font-size:12px;font-weight:600}@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin:12px 0}
+.card h2{margin:0 0 6px;font-size:19px;letter-spacing:-.3px}.card h3{margin:0 0 6px;font-size:16px}.muted{color:var(--muted);font-size:13px;line-height:1.55}.small{font-size:12px;color:var(--muted);line-height:1.5}
+label{font-size:12px;font-weight:700;color:#334155;margin:10px 0 4px;display:block}
+input,select,textarea{width:100%;padding:13px 12px;border:1.5px solid var(--line);border-radius:12px;background:#F8FAFC;font-size:14px;outline:none;font-family:inherit}input:focus,select:focus,textarea:focus{border-color:#0B1220;background:#fff}
+.btn{width:100%;padding:13px;border:0;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:6px 0}.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--green);color:#fff}.btn-dark{background:var(--brand);color:#fff}.btn-amber{background:var(--amber);color:#111}.btn-ghost{background:#F1F5F9;color:#0B1220}.btn-sm{width:auto;padding:9px 14px;font-size:13px}
+.row{display:flex;gap:10px}.row>*{flex:1}.row.auto>*{flex:initial}
+.badge{display:inline-flex;align-items:center;gap:5px;background:#ECFDF5;color:#047857;border:1px solid #A7F3D0;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800}.badge.warn{background:#FFFBEB;color:#92400E;border-color:#FDE68A}.badge.dark{background:#0B1220;color:#fff;border-color:#0B1220}
+.notice{background:#ECFDF5;border:1px solid #A7F3D0;border-radius:14px;padding:12px;font-size:13px;line-height:1.6}
+.wallet{background:linear-gradient(135deg,#0B1220 0%,#0E3B2E 55%,#00A651 100%);color:#fff;border-radius:22px;padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}.wallet:after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%)}.wallet-label{font-size:11px;letter-spacing:.8px;opacity:.8;display:flex;justify-content:space-between}.wallet-amount{font-size:34px;font-weight:900;letter-spacing:-1px;margin:6px 0 4px}
+.grid-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.app-tile{background:#F8FAFC;border:1px solid var(--line);border-radius:16px;padding:12px 4px;text-align:center;cursor:pointer;transition:.15s}.app-tile:hover{border-color:#0B1220;background:#fff}.app-tile .ic{font-size:24px;line-height:1}.app-tile b{font-size:11.5px;display:block;margin-top:6px}.app-tile span{font-size:10px;color:var(--muted);display:block;line-height:1.3}
+.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.product{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;cursor:pointer}.product img{width:100%;height:118px;object-fit:cover;display:block}.product-body{padding:10px}.product-body b{font-size:13px;line-height:1.3;display:block}.product-body span{font-size:11px;color:var(--muted)}.price{color:#059669;font-weight:900;font-size:14px}.price-old{color:#94A3B8;text-decoration:line-through;font-size:11px;margin-left:4px}.off{position:absolute;top:8px;right:8px;background:var(--orange);color:#fff;font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px}.product-wrap{position:relative}
+.person{display:flex;gap:12px;align-items:center;background:#F8FAFC;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}.person img{width:56px;height:56px;border-radius:50%;object-fit:cover}.person b{font-size:14px}.avatar{width:56px;height:56px;border-radius:50%;background:#E2E8F0;display:flex;align-items:center;justify-content:center;font-size:22px;flex:0 0 auto}
+.story-row{display:flex;gap:12px;overflow-x:auto;padding:4px 2px;scrollbar-width:none}.story{flex:0 0 64px;text-align:center;cursor:pointer}.story img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2.5px solid var(--orange);padding:2px;background:#fff}.story b{font-size:11px;display:block}.story span{font-size:10px;color:var(--muted)}
+.feed{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;margin:12px 0;box-shadow:var(--shadow)}.feed img{width:100%;height:210px;object-fit:cover;display:block}.feed-body{padding:14px}.feed-actions{display:flex;gap:16px;padding:0 14px 12px;font-size:14px;font-weight:700}.feed-actions span{cursor:pointer}
+.job{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;background:#fff}
+.track{display:flex;gap:6px;margin:10px 0}.track div{flex:1;text-align:center;font-size:11px;padding:8px 2px;border-radius:10px;background:#F1F5F9;font-weight:700}.track div.on{background:var(--green);color:#fff}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:60;padding:8px 6px calc(10px + env(safe-area-inset-bottom))}.nav-inner{max-width:640px;margin:0 auto;display:flex}.nav button{flex:1;border:0;background:transparent;font-size:11px;font-weight:700;color:#94A3B8;cursor:pointer;padding:6px 2px}.nav button.active{color:#0B1220}.nav button span{font-size:20px;display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:80;background:#fff;border-radius:24px 24px 0 0;padding:18px 16px 22px;max-width:640px;margin:0 auto;box-shadow:0 -12px 40px rgba(0,0,0,.22);max-height:86vh;overflow-y:auto}.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:70}
+.splash{position:fixed;inset:0;z-index:100;background:var(--brand);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}.splash h1{font-size:44px;margin:10px 0 6px;letter-spacing:-1px}.splash h1 em{font-style:normal;color:#00E676}
+@media(min-width:700px){.grid-apps{grid-template-columns:repeat(5,1fr)}}
 </style>
 </head>
 <body>
-<div class="top"><div style="display:flex;justify-content:space-between;align-items:center"><div><div class="logo" onclick="secretTap()">SWIFT<span style="color:#00E676">-GIG</span> 🌍</div><div style="font-size:11px;color:#CBD5E1">ONE APP • EVERY SERVICE • 5% ONLY WHEN YOU BENEFIT</div></div><span class="pill">● LIVE</span></div>
-<div class="langRow" style="margin-top:10px"><button class="y" onclick="setLang('en')">🇬🇧 English</button><button class="d" onclick="setLang('lg')">🇺🇬 Luganda</button><button class="g" onclick="setLang('sw')">🇹🇿 Kiswahili</button></div></div>
-<div id="loginBox" class="card"><div class="center"><div style="font-size:42px">🌍⚡💊💼📚🏗️</div><h2>Welcome to SWIFT-GIG</h2><p class="small">Find any service. Get your own mini-app. No developer needed. Pay 5% only when you benefit.</p></div>
-<div class="safeBox">✅ <b>SAFE PAY:</b> Money stays safe until job is done.<br>✅ <b>VERIFIED:</b> Workers & employers verified.<br>✅ <b>NEVER PAY FOR JOB:</b> Report any job asking for money.</div>
-<input id="myName" placeholder="Full Name"><input id="myPhone" placeholder="Phone e.g. 0771...">
-<select id="myRole"><option value="Both">I want to hire & work</option><option value="Buyer">I want to hire / buy</option><option value="Worker">I want to work / sell / run business</option></select>
-<select id="myCountry"><option>🇺🇬 Uganda</option><option>🇰🇪 Kenya</option><option>🇹🇿 Tanzania</option><option>🇷🇼 Rwanda</option><option>🇳🇬 Nigeria</option><option>🇬🇭 Ghana</option><option>🇿🇦 South Africa</option><option>🇺🇸 USA</option><option>🇬🇧 UK</option><option>🇦🇪 UAE</option><option>🇮🇳 India</option><option>🌍 Other</option></select>
-<input id="myArea" placeholder="Your City / Area e.g. Kampala, Wandegeya">
-<select id="mySkill"><option value="">Select Your Department / Business</option><option>Jobs & CV</option><option>Boda</option><option>Food</option><option>Plumber</option><option>Salon</option><option>Market</option><option>Errands</option><option>Electrician</option><option>Cleaner</option><option>Construction</option><option>Mechanic</option><option>Tutor</option><option>Photography</option><option>Tech</option><option>Pharmacy</option></select>
-<div style="background:#FFFBEB;border:2px solid #FFC107;border-radius:16px;padding:14px;margin-top:10px"><b>🏪 Do you own a Business? (Optional)</b><p class="small">Get YOUR OWN mini-app inside SWIFT-GIG in 5 mins.</p><input id="myBusinessName" placeholder="Business Name"><textarea id="myBusinessDesc" placeholder="About your business" rows="2"></textarea><input id="myBusinessLocation" placeholder="Business Location"><input id="myBusinessWhatsApp" placeholder="Business WhatsApp"></div>
-<button class="g" onclick="login()">Get Started →</button></div>
-<div id="homeBox" class="hidden">
-<div class="walletCard"><div style="display:flex;justify-content:space-between"><span>MY WALLET • 5% MODEL</span><span>✅ VERIFIED</span></div><h1 id="walletBal">UGX 0</h1><p style="font-size:12px">You pay 5% only when you benefit. Money held safe until job done.</p></div>
-<div class="card"><input id="mainSearch" placeholder="🔍 What do you want today? e.g. Job, Plumber, Medicine, Tutor..." oninput="doSearch()"><div style="display:flex;gap:8px;margin-top:8px"><button class="g" onclick="showPage('home')" style="flex:1">All Apps</button><button class="d" onclick="shareApp()" style="flex:1">📤 Share to WhatsApp</button></div></div>
-<div class="card"><h3 style="margin:0">🌍 All Mini-Apps — Tap to Open</h3><p class="small">Each app is a full app. Best quality. Simple.</p><div class="deptGrid" id="deptGrid"></div></div>
+<div id="splash" class="splash" onclick="App.hideSplash()"><div style="font-size:56px">🌍</div><h1>SWIFT<em>-GIG</em></h1><p style="color:#CBD5E1;font-size:14px;line-height:1.6;margin:0">Work • Services • Commerce<br>5% only when you benefit</p><p style="background:#fff;color:#111;padding:10px 20px;border-radius:999px;font-weight:800;margin-top:22px;font-size:13px">Tap to continue →</p></div>
+<header class="top"><div class="top-inner"><div><div class="brand" onclick="App.openAdminGate()">SWIFT<em>-GIG</em></div><div class="brand-sub">ONE APP • EVERY SERVICE • SAFE PAY</div></div><div class="pill"><span class="dot"></span> LIVE <b id="coinTop">250 🪙</b></div></div><div style="max-width:640px;margin:0 auto;padding:0 16px"><div class="lang"><button class="active" onclick="App.setLang('en',this)">English</button><button onclick="App.setLang('lg',this)">Luganda</button><button onclick="App.setLang('sw',this)">Kiswahili</button></div></div></header>
+<div class="ticker"><div class="ticker-track" id="ticker">MARKH INVESTMENTS — 9 roles closing 18 Dec 2026 &nbsp;•&nbsp; New booking in Ntinda &nbsp;•&nbsp; Boda rider 2 mins away in Wandegeya &nbsp;•&nbsp; Pharmacy delivery in 30 mins &nbsp;•&nbsp; Tutor live Sat 10am — P.7 Maths &nbsp;•&nbsp; MARKH INVESTMENTS — 9 roles closing 18 Dec 2026 &nbsp;•&nbsp;</div></div>
+<main class="container">
+<section id="loginBox" class="card">
+<div style="text-align:center"><div style="font-size:38px">🌍 ⚡ 💼</div><h2>Welcome to SWIFT-GIG</h2><p class="muted" style="margin:0">Find work. Hire verified workers. Shop. Book services. One account.</p></div>
+<div class="notice" style="margin-top:14px"><b>Safe Pay:</b> Money is held safely until the job is done.<br><b>Verified:</b> Workers & employers are verified.<br><b>Never pay for a job:</b> Report any job asking for money.</div>
+<label>Full Name</label><input id="myName" placeholder="e.g. Daniel Kato" autocomplete="name">
+<label>Phone</label><input id="myPhone" placeholder="e.g. 0771 234 567" inputmode="tel">
+<label>I want to</label><select id="myRole"><option value="Both">Hire & Work</option><option value="Buyer">Hire / Buy</option><option value="Worker">Work / Sell / Run business</option></select>
+<div class="row"><div><label>Country</label><select id="myCountry"><option>Uganda</option><option>Kenya</option><option>Tanzania</option><option>Rwanda</option><option>Nigeria</option><option>Ghana</option><option>South Africa</option><option>USA</option><option>UK</option><option>UAE</option><option>India</option><option>Other</option></select></div><div><label>City / Area</label><input id="myArea" placeholder="Kampala, Wandegeya"></div></div>
+<label>Department / Business</label><select id="mySkill"><option value="">Select department</option><option>Jobs & CV</option><option>Boda</option><option>Food</option><option>Plumber</option><option>Salon</option><option>Market</option><option>Errands</option><option>Electrician</option><option>Cleaner</option><option>Construction</option><option>Mechanic</option><option>Tutor</option><option>Photography</option><option>Tech</option><option>Pharmacy</option></select>
+<div class="card" style="background:#FFFBEB;border-color:#FDE68A;margin:12px 0 0"><b>🏪 Own a business? (Optional)</b><p class="small" style="margin:4px 0 8px">Get your own mini-shop inside SWIFT-GIG.</p><label>Business Name</label><input id="myBusinessName" placeholder="Business name"><label>About Business</label><textarea id="myBusinessDesc" rows="2" placeholder="What do you sell / offer?"></textarea><div class="row"><div><label>Location</label><input id="myBusinessLocation" placeholder="Business location"></div><div><label>WhatsApp</label><input id="myBusinessWhatsApp" placeholder="Business WhatsApp"></div></div></div>
+<button class="btn btn-primary" onclick="App.login()">Continue →</button><p class="small" style="text-align:center">By continuing you agree to Safe Pay & fair use.</p>
+</section>
+<section id="homeBox" class="hidden">
+<div class="wallet"><div class="wallet-label"><span>MY WALLET • SAFE PAY</span><span>✓ VERIFIED</span></div><div class="wallet-amount" id="walletBal">UGX 0</div><p style="font-size:12px;opacity:.85;margin:0 0 12px">You pay 5% only when you benefit. Money is held until job is done.</p><div class="row"><button class="btn btn-amber" style="margin:0" onclick="App.showPage('wallet')">Wallet</button><button class="btn" style="margin:0;background:#fff;color:#111" onclick="App.shareApp()">Share & Earn 50 🪙</button></div></div>
+<div style="padding:14px 2px 2px"><b style="font-size:14px">Verified workers near you</b><p class="small" style="margin:2px 0">Tap a profile to view work & book.</p></div>
+<div class="story-row" id="storyRow"></div>
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Flash deals</h3><span class="badge warn">Ends in 02:14:33</span></div><p class="small" style="margin:4px 0 12px">Verified sellers • Delivery in 30 mins • Safe Pay</p><div class="shop-grid" id="shopGrid"></div><button class="btn btn-dark" onclick="App.viewCart()">View Cart (<span id="cartCount">0</span>) • Checkout →</button></div>
+<div class="card"><h3>Riders near you</h3><p class="small" style="margin:0 0 12px">Live availability • Verified • Tracked</p><div id="bodaList"></div></div>
+<div class="card"><label style="margin-top:0">Search services</label><input id="mainSearch" placeholder="Search: Job, Plumber, Medicine, Tutor..." oninput="App.doSearch()"><div class="row" style="margin-top:8px"><button class="btn btn-primary" style="margin:0" onclick="App.showPage('home')">All Services</button><button class="btn btn-dark" style="margin:0" onclick="App.shareApp()">Share App</button></div></div>
+<div class="card"><h3>All services</h3><p class="small" style="margin:0 0 12px">Each service is a full mini-app.</p><div class="grid-apps" id="deptGrid"></div></div>
 <div id="deptContent"></div>
-<div class="card"><h3>🔥 Featured Today — Real Opportunity</h3><div class="job"><b>💼 MARKH INVESTMENTS U LTD — 9 Jobs</b><p class="small">Country Sales Lead • Head of Credit • Credit Analyst • Admin • Spareparts Sales • Customer Relations • Closing 18 Dec 2026</p><p class="small">📍 Kampala • ✅ Verified Employer • ⚠️ Never pay for a job</p><button class="g" onclick="openDept('Jobs & CV')">View Jobs & Apply →</button></div></div>
+<div class="card"><span class="badge">FEATURED • VERIFIED EMPLOYER</span><h3 style="margin:10px 0 4px">MARKH INVESTMENTS U LTD — 9 Roles</h3><p class="muted" style="margin:0">Country Sales Lead • Head of Credit • Credit Analyst • Admin • Spareparts Sales • Customer Relations</p><p class="small" style="margin:8px 0">Kampala • Closing 18 Dec 2026 • Never pay for a job</p><button class="btn btn-primary" onclick="App.openDept('Jobs & CV')">View Jobs & Apply →</button></div>
+<div style="padding:6px 2px"><b style="font-size:14px">Community feed</b><p class="small" style="margin:2px 0">Real work from verified workers.</p></div>
+<div id="feedList"></div>
+</section>
+<!-- PART 2 START -->
+<section id="jobsBox" class="hidden">
+<div class="card"><h2>Jobs & CV</h2><p class="muted" style="margin:0">Real jobs. CV in 3 minutes. Apply in 1 tap. Track progress.</p>
+<div class="row" style="margin-top:12px"><button class="btn btn-primary" style="margin:0" onclick="App.showJobTab('jobs')">Find Jobs</button><button class="btn btn-dark" style="margin:0" onclick="App.showJobTab('cv')">My CV</button><button class="btn btn-amber" style="margin:0" onclick="App.showJobTab('myapps')">Applications</button></div>
+<div id="jobsTab"><label style="margin-top:14px">Search jobs</label><input id="jobSearch" placeholder="Search: Sales, Credit, Cleaner..." oninput="App.renderJobs()"><div id="jobsList" style="margin-top:10px"></div>
+<div class="card" style="margin:12px 0 0"><h3>Post a job — Employer</h3><label>Job Title</label><input id="jobTitle" placeholder="Job title"><label>Company Name</label><input id="jobCompany" placeholder="Company name"><label>Description</label><textarea id="jobDesc" rows="3" placeholder="What will they do? Salary? Location?"></textarea><label>Deadline</label><input id="jobDeadline" placeholder="e.g. 18 Dec 2026"><button class="btn btn-primary" onclick="App.postJob()">Post Job — Free</button></div></div>
+<div id="cvTab" class="hidden"><h3 style="margin-top:14px">Build my CV</h3><label>Template</label><select id="cvTemplate"><option>Simple & Clean</option><option>Professional</option><option>Creative</option></select><label>Full Name</label><input id="cvName" placeholder="Full name"><label>Phone</label><input id="cvPhone" placeholder="Phone"><label>Area</label><input id="cvArea" placeholder="e.g. Kampala, Ntinda"><label>Skills</label><input id="cvSkills" placeholder="e.g. Sales, Driving, Cleaning"><label>Experience</label><textarea id="cvExp" rows="3" placeholder="Experience"></textarea><label>Education</label><textarea id="cvEdu" rows="2" placeholder="Education"></textarea><button class="btn btn-primary" onclick="App.makeCV()">Generate My CV</button><button class="btn btn-dark" onclick="App.downloadCV()">Download / Print CV</button><div id="cvPreview" class="card"></div></div>
+<div id="myappsTab" class="hidden"><h3 style="margin-top:14px">My applications</h3><div id="myAppsList"></div></div>
 </div>
-
-<div id="jobsBox" class="hidden">
-<div class="card"><h2>💼 Jobs & CV — One App</h2><p class="small">See real jobs. Make CV in 3 mins. Apply in 1 tap. Track.</p>
-<div style="display:flex;gap:8px"><button class="g" onclick="showJobTab('jobs')" style="flex:1">🌍 Find Jobs</button><button class="d" onclick="showJobTab('cv')" style="flex:1">📄 My CV</button><button class="y" onclick="showJobTab('myapps')" style="flex:1">✅ My Applications</button></div>
-<div id="jobsTab"><input id="jobSearch" placeholder="🔍 Search job e.g. Sales, Credit, Cleaner..." oninput="renderJobs()"><div id="jobsList"></div>
-<div class="card"><h3>🏢 Are you an Employer? Post a Job</h3><input id="jobTitle" placeholder="Job Title"><input id="jobCompany" placeholder="Company Name"><textarea id="jobDesc" placeholder="Simple description: What will they do? Salary? Location?" rows="3"></textarea><input id="jobDeadline" placeholder="Deadline e.g. 18 Dec 2026"><button class="g" onclick="postJob()">Post Job — Free • Featured = 5%</button></div></div>
-<div id="cvTab" class="hidden"><h3>📄 Make My CV — 3 Minutes</h3><select id="cvTemplate"><option>Simple & Clean — for Boda, Cleaner, Salon</option><option>Professional — for MARKH type jobs</option><option>Creative — for Photo, Design, Tech</option></select><input id="cvName" placeholder="Full Name"><input id="cvPhone" placeholder="Phone"><input id="cvArea" placeholder="Area e.g. Kampala, Ntinda"><input id="cvSkills" placeholder="Skills e.g. Sales, Driving, Cleaning"><textarea id="cvExp" placeholder="Experience" rows="3"></textarea><textarea id="cvEdu" placeholder="Education" rows="2"></textarea><button class="g" onclick="makeCV()">✨ Make My CV →</button><button class="d" onclick="downloadCV()">📥 Download CV as PDF / Print</button><div id="cvPreview" class="card"></div></div>
-<div id="myappsTab" class="hidden"><h3>✅ My Applications — Track</h3><div id="myAppsList"></div></div>
-</div></div>
-<div id="walletBox" class="hidden"><div class="card"><h2>💰 Wallet • Safe Pay • 5%</h2><p class="small">Money stays safe until job is done. SWIFT-GIG takes 5% only when you benefit.</p><div class="safeBox"><b>Example:</b> Job = 200,000 UGX → Worker gets 190,000 (95%) • SWIFT-GIG gets 10,000 (5%)</div><h1 id="walletBal2">UGX 0</h1><input id="topupAmt" placeholder="Amount e.g. 50000"><select id="payMethod"><option>MTN MoMo</option><option>Airtel Money</option></select><button class="g" onclick="topUp()">Top Up with MoMo →</button><button class="d" onclick="cashOut()">Cash Out — Admin Approves</button></div></div>
-<div id="profileBox" class="hidden"><div class="card"><h2>👤 My Profile & My Business App</h2><div id="profileInfo"></div><input id="editBio" placeholder="Bio: What can you do?"><button class="g" onclick="saveBio()">Save Bio</button><h3>🏪 My Mini-App</h3><div id="myBizBox"></div><button class="d" onclick="shareApp()">📤 Share My App to WhatsApp</button><button class="y" onclick="inviteFriend()">🎁 Invite & Earn</button></div></div>
-<div class="nav"><div onclick="showPage('home')" id="navHome" class="active"><span>🏠</span><br>Home</div><div onclick="showPage('jobs')" id="navJobs"><span>💼</span><br>Jobs & CV</div><div onclick="showPage('wallet')" id="navWallet"><span>💰</span><br>Wallet</div><div onclick="showPage('profile')" id="navProfile"><span>👤</span><br>Profile</div></div>
+</section>
+<section id="walletBox" class="hidden"><div class="card"><h2>Wallet • Safe Pay</h2><p class="muted" style="margin:0">Money is held safely until the job is done. SWIFT-GIG takes 5% only when you benefit.</p><div class="notice" style="margin-top:12px"><b>Example:</b> Job = 200,000 UGX → Worker receives 190,000 (95%) • SWIFT-GIG 10,000 (5%)</div><h2 style="margin:14px 0 4px" id="walletBal2">UGX 0</h2><p style="margin:0 0 10px"><b>Coins:</b> <span id="coinBal">250</span> • <span id="coinLevel">Level 3</span></p><label>Top-up amount</label><input id="topupAmt" placeholder="e.g. 50000" inputmode="numeric"><label>Payment method</label><select id="payMethod"><option>MTN MoMo</option><option>Airtel Money</option></select><button class="btn btn-primary" onclick="App.topUp()">Top Up</button><button class="btn btn-dark" onclick="App.cashOut()">Request Cash Out</button><button class="btn btn-amber" onclick="App.claimDaily()">Claim Daily 50 Coins</button></div></section>
+<section id="profileBox" class="hidden"><div class="card"><h2>My profile</h2><div id="profileInfo"></div><label>Bio — What can you do?</label><input id="editBio" placeholder="Bio"><button class="btn btn-primary" onclick="App.saveBio()">Save Bio</button><h3 style="margin-top:16px">My business</h3><div id="myBizBox"></div><button class="btn btn-dark" onclick="App.shareApp()">Share My App</button><button class="btn btn-amber" onclick="App.inviteFriend()">Invite & Earn 50 Coins</button></div></section>
+<section id="chatBox" class="hidden"><div class="card"><h2>Messages</h2><p class="small" style="margin:0">Chat with provider. Keep payment inside SWIFT-GIG for Safe Pay protection.</p><div id="chatMsgs" style="margin-top:12px"></div><div class="row" style="margin-top:10px"><input id="chatInput" placeholder="Type message..." style="margin:0"><button class="btn btn-primary" style="width:86px;margin:0" onclick="App.sendChat()">Send</button></div><button class="btn btn-ghost" onclick="App.showPage('home')">← Back Home</button></div></section>
+</main>
+<nav class="nav"><div class="nav-inner"><button onclick="App.showPage('home')" id="navHome" class="active"><span>🏠</span>Home</button><button onclick="App.showPage('jobs')" id="navJobs"><span>💼</span>Jobs & CV</button><button onclick="App.showPage('wallet')" id="navWallet"><span>💰</span>Wallet</button><button onclick="App.openChat()" id="navChat"><span>💬</span>Chat</button><button onclick="App.showPage('profile')" id="navProfile"><span>👤</span>Profile</button></div></nav>
+<div id="overlay" class="overlay hidden" onclick="App.closeSheet()"></div>
+<div id="sheet" class="sheet hidden"></div>
 <script>
-let user=JSON.parse(localStorage.getItem('sg_user')||'null');let wallet=parseInt(localStorage.getItem('sg_wallet')||'0');let jobs=JSON.parse(localStorage.getItem('sg_jobs')||'[]');let myApps=JSON.parse(localStorage.getItem('sg_myapps')||'[]');let myCV=JSON.parse(localStorage.getItem('sg_cv')||'null');
-if(jobs.length===0){jobs=[{title:'Country Sales Lead - Retail & Regional',company:'MARKH INVESTMENTS U LTD',desc:'Sell, visit shops, lead sales team. Needs: Sales experience, English.',loc:'Kampala',deadline:'18 Dec 2026',verified:true,link:'markh.hrmagic.co/careers'},{title:'Credit Analyst',company:'MARKH INVESTMENTS U LTD',desc:'Check loans, analyse customers. Needs: Finance / Business.',loc:'Kampala',deadline:'18 Dec 2026',verified:true,link:'markh.hrmagic.co/careers'},{title:'Customer Relationship Officer',company:'MARKH INVESTMENTS U LTD',desc:'Talk to customers, help, follow up.',loc:'Kampala',deadline:'18 Dec 2026',verified:true,link:'markh.hrmagic.co/careers'},{title:'Cleaner - Full Time',company:'Kampala Clean Homes',desc:'Clean homes & offices. Training given.',loc:'Ntinda, Kampala',deadline:'20 Dec 2026',verified:true,link:''},{title:'Boda Rider',company:'Swift Boda',desc:'Deliver parcels & food. Need: Boda + Licence.',loc:'Kampala',deadline:'Open',verified:true,link:''}];localStorage.setItem('sg_jobs',JSON.stringify(jobs));}
-const DEPTS=[{name:'Jobs & CV',icon:'💼',desc:'Jobs, CV, Apply, Track'},{name:'Pharmacy',icon:'💊',desc:'Medicine, 30 min delivery'},{name:'Tutor',icon:'📚',desc:'Live Lessons 1-to-1 + Group'},{name:'Construction',icon:'🏗️',desc:'Arch sells plans, Builder shows work'},{name:'Boda',icon:'🛵',desc:'Ride & Delivery, Track live'},{name:'Food',icon:'🍔',desc:'Food, Menu, Delivery'},{name:'Salon',icon:'💇',desc:'Styles, Book appointment'},{name:'Market',icon:'🛒',desc:'Shop, Groceries, Delivery'},{name:'Errands',icon:'🏃',desc:'Send someone, Photo proof'},{name:'Electrician',icon:'⚡',desc:'Wiring, Fix, Verified'},{name:'Cleaner',icon:'🧹',desc:'Home & Office Cleaning'},{name:'Plumber',icon:'🔧',desc:'Fix pipes, Show work'},{name:'Mechanic',icon:'🔩',desc:'Fix car / boda'},{name:'Photography',icon:'📸',desc:'Portfolio, Packages, Book'},{name:'Tech',icon:'💻',desc:'Fix phone, Websites'}];
-function setLang(l){alert(l==='lg'?'Luganda ewedde':l==='sw'?'Kiswahili kimewashwa':'English selected');}
-function login(){let n=document.getElementById('myName').value.trim(),p=document.getElementById('myPhone').value.trim();if(!n||!p){alert('Please enter Name and Phone');return;}user={name:n,phone:p,role:document.getElementById('myRole').value,country:document.getElementById('myCountry').value,area:document.getElementById('myArea').value,skill:document.getElementById('mySkill').value,biz:document.getElementById('myBusinessName').value,bizDesc:document.getElementById('myBusinessDesc').value,bizLoc:document.getElementById('myBusinessLocation').value};localStorage.setItem('sg_user',JSON.stringify(user));showPage('home');}
-function showPage(p){['loginBox','homeBox','jobsBox','walletBox','profileBox','adminBox'].forEach(id=>{let e=document.getElementById(id);if(e)e.classList.add('hidden');});document.querySelectorAll('.nav div').forEach(d=>d.classList.remove('active'));if(p==='home'){document.getElementById('homeBox').classList.remove('hidden');document.getElementById('navHome').classList.add('active');renderDepts();}if(p==='jobs'){document.getElementById('jobsBox').classList.remove('hidden');document.getElementById('navJobs').classList.add('active');renderJobs();renderMyApps();}if(p==='wallet'){document.getElementById('walletBox').classList.remove('hidden');document.getElementById('navWallet').classList.add('active');updateWallet();}if(p==='profile'){document.getElementById('profileBox').classList.remove('hidden');document.getElementById('navProfile').classList.add('active');renderProfile();}}
-function renderDepts(){document.getElementById('deptGrid').innerHTML=DEPTS.map(d=>`<div class="dept" onclick="openDept('${d.name}')"><div>${d.icon}</div><b>${d.name}</b><span>${d.desc}</span></div>`).join('');let wb=document.getElementById('walletBal');if(wb)wb.innerText='UGX '+wallet.toLocaleString();}
-function openDept(name){if(name==='Jobs & CV'){showPage('jobs');return;}let d=DEPTS.find(x=>x.name===name);let extra='';if(name==='Tutor')extra=`<div class="card"><b>📚 Live Lessons:</b><button class="g" onclick="bookLive('1-to-1')">Book 1-to-1 Live — 20,000 UGX</button><button class="d" onclick="bookLive('Group')">Join Group Live — 5,000 UGX • Sat 10am P.7 Maths</button></div>`;if(name==='Construction')extra=`<div class="card"><b>🏗️ Architect:</b> Sell house plans<br><input placeholder="Plan name e.g. 3-Bedroom"><input placeholder="Price e.g. 500000"><button class="g" onclick="alert('Plan listed! You get 95%, SWIFT-GIG 5%')">List My Plan →</button><hr><b>Builder:</b> Showcase work<br><input placeholder="What did you build?"><button class="d" onclick="alert('Work showcased!')">Showcase My Work →</button></div>`;if(name==='Pharmacy')extra=`<div class="card"><b>💊 Pharmacy:</b><input placeholder="Search medicine e.g. Paracetamol"><button class="g" onclick="alert('Order placed! Boda on the way — 30 mins.')">Order Medicine →</button><button class="d" onclick="alert('Upload prescription — Pharmacy will call you.')">📸 Upload Prescription</button></div>`;document.getElementById('deptContent').innerHTML=`<div class="card"><h2>${d.icon} ${d.name}</h2><p class="small">${d.desc} • ✅ Verified • 💰 Safe Pay — 5% only when you benefit</p><input placeholder="🔍 Search in ${d.name}..."><button class="g" onclick="bookService('${name}')">Book / Order in ${name} →</button><button class="d" onclick="alert('Voice Note recorded!')">🎤 Send Voice Note</button>${extra}<div class="safeBox">⭐ Rate after job • 🛡️ Money held safe • 🚨 Report scam</div></div>`;document.getElementById('deptContent').scrollIntoView({behavior:'smooth'});}
-function bookService(n){alert('Booked in '+n+'! Provider will contact you. SWIFT-GIG takes 5% only when you benefit.');}
-function bookLive(t){alert(t+' Live Lesson booked! Tutor gets 95%, SWIFT-GIG 5%. Recorded for re-watch.');}
-function renderJobs(){let q=(document.getElementById('jobSearch')?.value||'').toLowerCase();let list=jobs.filter(j=>(j.title+j.company).toLowerCase().includes(q));document.getElementById('jobsList').innerHTML=list.map(j=>`<div class="job"><b>${j.title}</b><br><span class="small">${j.company} • 📍 ${j.loc} • ⏰ ${j.deadline}</span><p>${j.desc}</p><p class="small">✅ Verified • ⚠️ Never pay for a job • 🔗 ${j.link||'Apply inside SWIFT-GIG'}</p><button class="g" onclick="applyJob(${jobs.indexOf(j)})">✅ Apply with My CV (1 Tap)</button><button class="d" onclick="saveJob(${jobs.indexOf(j)})">🔖 Save Job</button><button class="y" onclick="alert('Simple meaning: '+j.desc)">💡 Explain Simple</button></div>`).join('')||'<p>No jobs found.</p>';}
-function showJobTab(t){['jobsTab','cvTab','myappsTab'].forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById(t==='jobs'?'jobsTab':t==='cv'?'cvTab':'myappsTab').classList.remove('hidden');}
-function makeCV(){let cv={name:document.getElementById('cvName').value||user?.name||'',phone:document.getElementById('cvPhone').value||user?.phone||'',area:document.getElementById('cvArea').value,skills:document.getElementById('cvSkills').value,exp:document.getElementById('cvExp').value,edu:document.getElementById('cvEdu').value,template:document.getElementById('cvTemplate').value};if(!cv.name){alert('Enter name');return;}myCV=cv;localStorage.setItem('sg_cv',JSON.stringify(cv));document.getElementById('cvPreview').innerHTML=`<h3>📄 ${cv.name}</h3><p>${cv.area} • ${cv.phone}</p><p><b>Template:</b> ${cv.template}</p><p><b>Skills:</b> ${cv.skills}</p><p><b>Experience:</b> ${cv.exp}</p><p><b>Education:</b> ${cv.edu}</p><p style="color:green"><b>✅ CV Ready — Apply in 1 Tap!</b></p>`;alert('CV Created!');}
-function downloadCV(){if(!myCV){alert('Make CV first');return;}window.print();}
-function applyJob(i){if(!myCV){alert('Make your CV first! Go to My CV tab.');showJobTab('cv');return;}let j=jobs[i];myApps.push({job:j.title,company:j.company,status:'Seen — Employer will review',date:new Date().toLocaleDateString()});localStorage.setItem('sg_myapps',JSON.stringify(myApps));renderMyApps();alert('Applied to '+j.title+' with CV!');showJobTab('myapps');}
-function saveJob(i){alert('Job saved: '+jobs[i].title);}
-function renderMyApps(){document.getElementById('myAppsList').innerHTML=myApps.map(a=>`<div class="job"><b>${a.job}</b><br><span class="small">${a.company} • ${a.date}</span><div class="trackBar"><div class="trackStep on">Seen</div><div class="trackStep">Shortlist</div><div class="trackStep">Interview</div><div class="trackStep">Hired</div></div><p><b>Status:</b> ${a.status}</p><button class="d" onclick="alert('Interview Prep: 1) Tell me about yourself 2) Why this job? 3) When can you start?')">🎤 Interview Prep</button></div>`).join('')||'<p>No applications yet.</p>';}
-function postJob(){let t=document.getElementById('jobTitle').value;if(!t){alert('Enter job title');return;}jobs.unshift({title:t,company:document.getElementById('jobCompany').value||user?.name||'My Company',desc:document.getElementById('jobDesc').value,loc:user?.area||'Kampala',deadline:document.getElementById('jobDeadline').value||'Open',verified:true,link:''});localStorage.setItem('sg_jobs',JSON.stringify(jobs));renderJobs();alert('Job Posted!');}
-function updateWallet(){document.getElementById('walletBal2').innerText='UGX '+wallet.toLocaleString();}
-function topUp(){let a=parseInt(document.getElementById('topupAmt').value||'0');if(a<=0){alert('Enter amount');return;}wallet+=a;localStorage.setItem('sg_wallet',wallet);updateWallet();alert('Top Up via '+document.getElementById('payMethod').value); }
-function cashOut(){alert('Cash Out request sent to Admin for approval.');}
-function renderProfile(){if(!user){document.getElementById('profileInfo').innerHTML='<p>Login first</p>';return;}document.getElementById('profileInfo').innerHTML=`<b>${user.name}</b><br><span class="small">${user.phone} • ${user.area} • ${user.skill||''}</span><p>✅ Verified • ⭐ 4.9</p>`;document.getElementById('myBizBox').innerHTML=user.biz?`<b>${user.biz}</b><br><span class="small">${user.bizDesc} • ${user.bizLoc}</span>`:'<p>No business yet. Add business in login to get your own mini-app.</p>';}
-function saveBio(){alert('Bio saved!');}
-function doSearch(){let q=document.getElementById('mainSearch').value.toLowerCase();if(q.includes('job')||q.includes('cv'))openDept('Jobs & CV');else if(q.includes('medicine')||q.includes('pharma'))openDept('Pharmacy');else if(q.includes('tutor')||q.includes('learn'))openDept('Tutor');else if(q.includes('house')||q.includes('build'))openDept('Construction');}
-function shareApp(){let txt='Join SWIFT-GIG 🌍 — One App, Every Service. Find jobs, make CV, hire workers, order medicine. 5% only when you benefit. ';if(navigator.share){navigator.share({text:txt,url:location.href});}else{prompt('Copy & share to WhatsApp / Opportunity Forum:',txt+location.href);}}
-function inviteFriend(){alert('Invite link copied!');shareApp();}
-if(user){document.getElementById('loginBox').classList.add('hidden');document.getElementById('homeBox').classList.remove('hidden');renderDepts();}
+const App = (() => {
+const DB = {
+  get(k,f){ try{ return JSON.parse(localStorage.getItem(k)) ?? f }catch{ return f } },
+  set(k,v){ localStorage.setItem(k, JSON.stringify(v)) }
+};
+const state = {
+  user: DB.get('sg_user', null),
+  wallet: DB.get('sg_wallet', 0),
+  coins: DB.get('sg_coins', 250),
+  cart: DB.get('sg_cart', []),
+  jobs: DB.get('sg_jobs', []),
+  myApps: DB.get('sg_myapps', []),
+  cv: DB.get('sg_cv', null),
+  likes: DB.get('sg_likes', {})
+};
+if(!state.jobs.length){
+  state.jobs = [
+    {title:'Country Sales Lead - Retail & Regional',company:'MARKH INVESTMENTS U LTD',desc:'Lead retail sales, visit shops, grow regional accounts. Requires sales experience and good English.',loc:'Kampala',deadline:'18 Dec 2026',link:'markh.hrmagic.co/careers'},
+    {title:'Credit Analyst',company:'MARKH INVESTMENTS U LTD',desc:'Assess loan applications, analyse customers and risk. Requires finance / business background.',loc:'Kampala',deadline:'18 Dec 2026',link:'markh.hrmagic.co/careers'},
+    {title:'Customer Relationship Officer',company:'MARKH INVESTMENTS U LTD',desc:'Support customers, follow up, resolve issues and retain clients.',loc:'Kampala',deadline:'18 Dec 2026',link:'markh.hrmagic.co/careers'},
+    {title:'Cleaner - Full Time',company:'Kampala Clean Homes',desc:'Clean homes & offices. Training provided. Immediate start.',loc:'Ntinda, Kampala',deadline:'20 Dec 2026',link:''},
+    {title:'Boda Rider',company:'Swift Boda',desc:'Deliver parcels & food. Requires motorcycle + valid licence.',loc:'Kampala',deadline:'Open',link:''}
+  ]; DB.set('sg_jobs', state.jobs);
+}
+const DEPTS = [
+  {name:'Jobs & CV',icon:'💼',desc:'Jobs, CV, Apply'},{name:'Pharmacy',icon:'💊',desc:'Medicine, 30 min'},{name:'Tutor',icon:'📚',desc:'Live 1-to-1 + Group'},{name:'Construction',icon:'🏗️',desc:'Plans + Builders'},{name:'Boda',icon:'🛵',desc:'Ride & Delivery'},{name:'Food',icon:'🍔',desc:'Food, Menu, Delivery'},{name:'Salon',icon:'💇',desc:'Book appointment'},{name:'Market',icon:'🛒',desc:'Groceries, Delivery'},{name:'Errands',icon:'🏃',desc:'Photo proof'},{name:'Electrician',icon:'⚡',desc:'Wiring, Verified'},{name:'Cleaner',icon:'🧹',desc:'Home & Office'},{name:'Plumber',icon:'🔧',desc:'Fix pipes'},{name:'Mechanic',icon:'🔩',desc:'Car / Boda'},{name:'Photography',icon:'📸',desc:'Packages, Book'},{name:'Tech',icon:'💻',desc:'Repairs, Websites'}
+];
+const SHOP = [
+  {name:'Rolex Special',price:5000,old:8000,off:'-38%',img:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500',cat:'Food'},
+  {name:'Paracetamol 10 tabs',price:3000,old:5000,off:'-40%',img:'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500',cat:'Pharmacy'},
+  {name:'Fresh Matooke Basket',price:15000,old:20000,off:'-25%',img:'https://images.unsplash.com/photo-1542838132-92c53300491e?w=500',cat:'Market'},
+  {name:'Hair Braiding',price:25000,old:35000,off:'-29%',img:'https://images.unsplash.com/photo-1562322140-8baeececf3df?w=500',cat:'Salon'}
+];
+const RIDERS = [
+  {name:'James',role:'Rider',area:'Wandegeya • 2 mins away',price:'UGX 4,000',stars:'4.9 (312)',img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200'},
+  {name:'Sarah',role:'Rider',area:'Ntinda • 4 mins away',price:'UGX 5,000',stars:'4.8 (210)',img:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200'},
+  {name:'David',role:'Delivery',area:'Kampala Road • 5 mins away',price:'UGX 6,000',stars:'5.0 (180)',img:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200'}
+];
+const STORIES = [
+  {name:'Mary',tag:'Cleaner',img:'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200'},
+  {name:'John',tag:'Plumber',img:'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200'},
+  {name:'Amina',tag:'Tutor',img:'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200'},
+  {name:'Peter',tag:'Builder',img:'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200'},
+  {name:'Grace',tag:'Salon',img:'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200'},
+  {name:'Moses',tag:'Mechanic',img:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200'}
+];
+const FEED = [
+  {user:'Mary • Cleaner • Ntinda',img:'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=700',text:'Just cleaned a 3-bedroom in Ntinda. Rated 5.0. Book today — 25,000 UGX.',likes:124},
+  {user:'John • Plumber • Wandegeya',img:'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=700',text:'Fixed 10 pipes today. No leak, guaranteed. Tap to book.',likes:89},
+  {user:'Amina • Tutor • Kampala',img:'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700',text:'P.7 Maths Live — Sat 10am. Join group class for 5,000 UGX.',likes:203}
+];
+const $ = id => document.getElementById(id);
+const esc = s => String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function fmt(n){ return 'UGX ' + Number(n||0).toLocaleString(); }
+function levelFor(c){ return c<200?'Level 1 • New':c<500?'Level 3 • Rising Star':c<1000?'Level 5 • Pro':'Level 7 • Legend'; }
+function syncCoins(){ $('coinTop').textContent = state.coins + ' 🪙'; if($('coinBal')) $('coinBal').textContent = state.coins; if($('coinLevel')) $('coinLevel').textContent = levelFor(state.coins); DB.set('sg_coins', state.coins); }
+function addCoins(n){ state.coins += n; syncCoins(); }
+function hideSplash(){ const s=$('splash'); if(s) s.style.display='none'; }
+setTimeout(hideSplash, 3000);
+function setLang(lang,btn){ document.querySelectorAll('.lang button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); alert(lang==='lg'?'Luganda lwandisiddwa':lang==='sw'?'Kiswahili kimewashwa':'English selected'); }
+function login(){
+  const name=$('myName').value.trim(), phone=$('myPhone').value.trim();
+  if(!name||!phone){ alert('Please enter your name and phone.'); return; }
+  state.user={name,phone,role:$('myRole').value,country:$('myCountry').value,area:$('myArea').value,skill:$('mySkill').value,biz:$('myBusinessName').value,bizDesc:$('myBusinessDesc').value,bizLoc:$('myBusinessLocation').value};
+  DB.set('sg_user', state.user); addCoins(50); showPage('home');
+}
+function showPage(p){
+  ['loginBox','homeBox','jobsBox','walletBox','profileBox','adminBox','chatBox'].forEach(id=>{ const e=$(id); if(e) e.classList.add('hidden'); });
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  const map={home:'homeBox',jobs:'jobsBox',wallet:'walletBox',profile:'profileBox'};
+  const navMap={home:'navHome',jobs:'navJobs',wallet:'navWallet',profile:'navProfile'};
+  if(map[p]){ $(map[p]).classList.remove('hidden'); if(navMap[p]) $(navMap[p]).classList.add('active'); }
+  if(p==='home') renderAll();
+  if(p==='jobs'){ renderJobs(); renderMyApps(); }
+  if(p==='wallet'){ updateWallet(); syncCoins(); }
+  if(p==='profile') renderProfile();
+}
+function renderAll(){ renderDepts(); renderShop(); renderRiders(); renderStories(); renderFeed(); const wb=$('walletBal'); if(wb) wb.textContent=fmt(state.wallet); syncCoins(); }
+function renderDepts(){ $('deptGrid').innerHTML = DEPTS.map(d=>`<div class="app-tile" onclick="App.openDept('${esc(d.name)}')"><div class="ic">${d.icon}</div><b>${esc(d.name)}</b><span>${esc(d.desc)}</span></div>`).join(''); }
+function renderShop(){ $('shopGrid').innerHTML = SHOP.map((s,i)=>`<div class="product" onclick="App.openProduct(${i})"><div class="product-wrap"><span class="off">${s.off}</span><img src="${s.img}" alt="${esc(s.name)}"></div><div class="product-body"><b>${esc(s.name)}</b><span>${esc(s.cat)}</span><div><span class="price">${fmt(s.price)}</span><span class="price-old">${fmt(s.old)}</span></div></div></div>`).join(''); $('cartCount').textContent = state.cart.length; }
+function renderRiders(){ $('bodaList').innerHTML = RIDERS.map((r,i)=>`<div class="person"><img src="${r.img}" alt=""><div style="flex:1"><b>${esc(r.name)} • ${esc(r.role)}</b><br><span class="small">${esc(r.area)} • ⭐ ${esc(r.stars)}</span><br><b style="color:#059669">${esc(r.price)}</b></div><button class="btn btn-primary btn-sm" style="margin:0" onclick="App.bookRider(${i})">Book →</button></div>`).join(''); }
+function renderStories(){ $('storyRow').innerHTML = STORIES.map(s=>`<div class="story" onclick="App.openDept('Jobs & CV')"><img src="${s.img}" alt=""><b>${esc(s.name)}</b><span>${esc(s.tag)}</span></div>`).join(''); }
+function renderFeed(){ $('feedList').innerHTML = FEED.map((f,i)=>`<article class="feed"><div class="feed-body" style="padding-bottom:8px"><b>${esc(f.user)}</b></div><img src="${f.img}" alt=""><div class="feed-body"><p style="margin:0 0 12px;line-height:1.6">${esc(f.text)}</p><div class="feed-actions"><span onclick="App.likeFeed(${i},this)">❤️ ${f.likes + (state.likes[i]||0)}</span><span onclick="App.openChat()">💬 Comment</span><span onclick="App.shareApp()">↗ Share</span></div><button class="btn btn-primary" onclick="App.bookService('${esc(f.user)}')">Book This Person →</button></div></article>`).join(''); }
+function likeFeed(i,el){ state.likes[i]=(state.likes[i]||0)+1; DB.set('sg_likes', state.likes); addCoins(5); el.textContent = '❤️ ' + (FEED[i].likes + state.likes[i]); }
+function openSheet(html){ $('sheet').innerHTML = html + '<button class="btn btn-ghost" onclick="App.closeSheet()">Close</button>'; $('sheet').classList.remove('hidden'); $('overlay').classList.remove('hidden'); }
+function closeSheet(){ $('sheet').classList.add('hidden'); $('overlay').classList.add('hidden'); }
+function openProduct(i){ const s=SHOP[i]; openSheet(`<img src="${s.img}" style="width:100%;height:200px;object-fit:cover;border-radius:14px"><h2 style="margin-top:12px">${esc(s.name)}</h2><p class="muted">${esc(s.cat)} • ⭐ 4.8 • Delivery 30 mins • Safe Pay</p><h2 style="color:#059669">${fmt(s.price)} <span style="color:#94A3B8;font-size:14px;text-decoration:line-through">${fmt(s.old)}</span></h2><button class="btn btn-primary" onclick="App.addToCart(${i})">Add to Cart • Earn 10 Coins</button><button class="btn btn-dark" onclick="App.buyNow(${i})">Buy Now →</button><button class="btn btn-ghost" onclick="App.openChat()">Chat Seller</button>`); }
+function addToCart(i){ state.cart.push(SHOP[i]); DB.set('sg_cart', state.cart); addCoins(10); closeSheet(); renderShop(); alert('Added to cart. +10 coins'); }
+function buyNow(i){ addToCart(i); viewCart(); }
+function viewCart(){ const total=state.cart.reduce((a,b)=>a+b.price,0); openSheet(`<h2>Your Cart (${state.cart.length})</h2>${state.cart.map(c=>`<p style="margin:6px 0">• ${esc(c.name)} — ${fmt(c.price)}</p>`).join('')||'<p class="muted">Cart is empty.</p>'}<h3>Total: ${fmt(total)}</h3><p class="small">SWIFT-GIG takes 5% only when you benefit. Seller receives 95%.</p><button class="btn btn-primary" onclick="App.checkout()">Checkout with MoMo →</button><button class="btn btn-amber" onclick="App.clearCart()">Clear Cart</button>`); }
+function clearCart(){ state.cart=[]; DB.set('sg_cart', state.cart); renderShop(); closeSheet(); }
+function checkout(){ if(!state.cart.length){ alert('Cart is empty'); return; } addCoins(20); state.cart=[]; DB.set('sg_cart', state.cart); renderShop(); closeSheet(); alert('Order placed. Rider is on the way. +20 coins'); }
+function bookRider(i){ const r=RIDERS[i]; openSheet(`<div style="display:flex;gap:12px;align-items:center"><img src="${r.img}" style="width:64px;height:64px;border-radius:50%;object-fit:cover"><div><b>${esc(r.name)}</b><br><span class="small">${esc(r.area)} • ⭐ ${esc(r.stars)}</span></div></div><h3 style="color:#059669;margin-top:12px">${esc(r.price)} • Arriving in ~2 mins</h3><div class="notice">Live tracking ON • Safe Pay protected</div><button class="btn btn-primary" onclick="App.confirmRider()">Confirm Booking →</button><button class="btn btn-dark" onclick="App.openChat()">Chat Rider</button>`); }
+function confirmRider(){ addCoins(15); closeSheet(); alert('Rider booked. +15 coins. Rider is coming.'); }
+function openDept(name){
+  if(name==='Jobs & CV'){ showPage('jobs'); return; }
+  const d=DEPTS.find(x=>x.name===name) || {name,icon:'📦',desc:''};
+  let extra='';
+  if(name==='Tutor') extra=`<div class="card" style="margin:12px 0 0"><b>Live lessons</b><button class="btn btn-primary" onclick="App.bookLive('1-to-1')">Book 1-to-1 Live — 20,000 UGX</button><button class="btn btn-dark" onclick="App.bookLive('Group')">Join Group Live — 5,000 UGX • Sat 10am P.7 Maths</button></div>`;
+  if(name==='Construction') extra=`<div class="card" style="margin:12px 0 0"><b>Architect — Sell house plans</b><label>Plan name</label><input placeholder="e.g. 3-Bedroom"><label>Price</label><input placeholder="e.g. 500000"><button class="btn btn-primary" onclick="alert('Plan listed. You receive 95%.')">List My Plan →</button><hr><b>Builder — Showcase work</b><label>What did you build?</label><input placeholder="What did you build?"><button class="btn btn-dark" onclick="alert('Work showcased.')">Showcase My Work →</button></div>`;
+  if(name==='Pharmacy') extra=`<div class="card" style="margin:12px 0 0"><b>Pharmacy</b><label>Search medicine</label><input placeholder="e.g. Paracetamol"><button class="btn btn-primary" onclick="alert('Order placed. Rider on the way — 30 mins.')">Order Medicine →</button><button class="btn btn-dark" onclick="alert('Upload prescription — pharmacy will call you.')">Upload Prescription</button></div>`;
+  $('deptContent').innerHTML = `<div class="card"><h2>${d.icon} ${esc(d.name)}</h2><p class="muted" style="margin:0">${esc(d.desc)} • Verified • Safe Pay — 5% only when you benefit</p><label style="margin-top:12px">Search in ${esc(d.name)}</label><input placeholder="Search..."><button class="btn btn-primary" onclick="App.bookService('${esc(name)}')">Book / Order →</button><button class="btn btn-dark" onclick="alert('Voice note recorded.')">Voice Note</button>${extra}<div class="notice" style="margin-top:12px">Rate after job • Money held safe • Report scam</div></div>`;
+  $('deptContent').scrollIntoView({behavior:'smooth'});
+}
+function bookService(n){ addCoins(10); openSheet(`<h2>Booked in ${esc(n)}</h2><p class="muted">Provider will contact you. +10 coins earned.</p><button class="btn btn-primary" onclick="App.openChat()">Chat Provider</button><button class="btn btn-ghost" onclick="App.closeSheet()">Done</button>`); }
+function bookLive(t){ addCoins(15); alert(t + ' live lesson booked. +15 coins. Tutor receives 95%.'); }
+function renderJobs(){ const q=( $('jobSearch')?.value || '' ).toLowerCase(); const list=state.jobs.filter(j=>(j.title+j.company).toLowerCase().includes(q)); $('jobsList').innerHTML = list.map(j=>`<div class="job"><b>${esc(j.title)}</b><br><span class="small">${esc(j.company)} • ${esc(j.loc)} • ${esc(j.deadline)}</span><p style="line-height:1.6;margin:8px 0">${esc(j.desc)}</p><p class="small">Verified • Never pay for a job • ${esc(j.link||'Apply inside')}</p><button class="btn btn-primary" onclick="App.applyJob(${state.jobs.indexOf(j)})">Apply with My CV (1 Tap)</button><div class="row"><button class="btn btn-dark" style="margin:0" onclick="App.saveJob(${state.jobs.indexOf(j)})">Save Job</button><button class="btn btn-amber" style="margin:0" onclick="alert('Simple meaning: ${esc(j.desc)}')">Explain Simple</button></div></div>`).join('') || '<p class="muted">No jobs found.</p>'; }
+function showJobTab(t){ ['jobsTab','cvTab','myappsTab'].forEach(id=>$(id).classList.add('hidden')); $(t==='jobs'?'jobsTab':t==='cv'?'cvTab':'myappsTab').classList.remove('hidden'); }
+function makeCV(){ const cv={name:$('cvName').value||state.user?.name||'',phone:$('cvPhone').value||state.user?.phone||'',area:$('cvArea').value,skills:$('cvSkills').value,exp:$('cvExp').value,edu:$('cvEdu').value,template:$('cvTemplate').value}; if(!cv.name){ alert('Enter your name'); return; } state.cv=cv; DB.set('sg_cv', cv); $('cvPreview').innerHTML=`<h3>${esc(cv.name)}</h3><p class="small">${esc(cv.area)} • ${esc(cv.phone)}</p><p><b>Template:</b> ${esc(cv.template)}</p><p><b>Skills:</b> ${esc(cv.skills)}</p><p><b>Experience:</b> ${esc(cv.exp)}</p><p><b>Education:</b> ${esc(cv.edu)}</p><p style="color:green"><b>CV Ready — Apply in 1 Tap</b></p>`; addCoins(30); alert('CV created. +30 coins'); }
+function downloadCV(){ if(!state.cv){ alert('Build your CV first'); return; } window.print(); }
+function applyJob(i){ if(!state.cv){ alert('Build your CV first. Go to My CV tab.'); showJobTab('cv'); return; } const j=state.jobs[i]; state.myApps.push({job:j.title,company:j.company,status:'Seen — Employer will review',date:new Date().toLocaleDateString()}); DB.set('sg_myapps', state.myApps); renderMyApps(); addCoins(20); alert('Applied to ' + j.title + '. +20 coins'); showJobTab('myapps'); }
+function saveJob(i){ alert('Job saved: ' + state.jobs[i].title); }
+function renderMyApps(){ $('myAppsList').innerHTML = state.myApps.map(a=>`<div class="job"><b>${esc(a.job)}</b><br><span class="small">${esc(a.company)} • ${esc(a.date)}</span><div class="track"><div class="on">Seen</div><div>Shortlist</div><div>Interview</div><div>Hired</div></div><p><b>Status:</b> ${esc(a.status)}</p><button class="btn btn-dark" onclick="alert('Interview Prep: 1) Tell me about yourself 2) Why this job? 3) When can you start?')">Interview Prep</button></div>`).join('') || '<p class="muted">No applications yet.</p>'; }
+function postJob(){ const t=$('jobTitle').value.trim(); if(!t){ alert('Enter job title'); return; } state.jobs.unshift({title:t,company:$('jobCompany').value||state.user?.name||'My Company',desc:$('jobDesc').value,loc:state.user?.area||'Kampala',deadline:$('jobDeadline').value||'Open',link:''}); DB.set('sg_jobs', state.jobs); renderJobs(); alert('Job posted.'); }
+function updateWallet(){ if($('walletBal2')) $('walletBal2').textContent = fmt(state.wallet); }
+function topUp(){ const a=parseInt($('topupAmt').value||'0'); if(a<=0){ alert('Enter amount'); return; } state.wallet+=a; DB.set('sg_wallet', state.wallet); updateWallet(); addCoins(10); alert('Top-up via ' + $('payMethod').value + '. +10 coins'); }
+function cashOut(){ alert('Cash-out request sent to admin for approval.'); }
+function renderProfile(){ if(!state.user){ $('profileInfo').innerHTML='<p class="muted">Login first.</p>'; return; } $('profileInfo').innerHTML=`<b>${esc(state.user.name)}</b><br><span class="small">${esc(state.user.phone)} • ${esc(state.user.area)} • ${esc(state.user.skill||'')}</span><p>✓ Verified • ⭐ 4.9 • 🪙 ${state.coins} Coins</p>`; $('myBizBox').innerHTML = state.user.biz ? `<b>${esc(state.user.biz)}</b><br><span class="small">${esc(state.user.bizDesc)} • ${esc(state.user.bizLoc)}</span>` : '<p class="muted">No business yet. Add business at sign-up to get your own mini-shop.</p>'; }
+function saveBio(){ addCoins(5); alert('Bio saved. +5 coins'); }
+function doSearch(){ const q=$('mainSearch').value.toLowerCase(); if(q.includes('job')||q.includes('cv')) openDept('Jobs & CV'); else if(q.includes('medicine')||q.includes('pharma')) openDept('Pharmacy'); else if(q.includes('tutor')||q.includes('learn')) openDept('Tutor'); else if(q.includes('house')||q.includes('build')) openDept('Construction'); }
+function shareApp(){ const txt='Join SWIFT-GIG — One app, every service. Jobs, CV, verified workers, shop & delivery. 5% only when you benefit. '; addCoins(50); if(navigator.share){ navigator.share({text:txt,url:location.href}); } else { prompt('Copy & share:', txt + location.href); } }
+function inviteFriend(){ shareApp(); }
+function openChat(){ showPage('home'); $('homeBox').classList.add('hidden'); $('chatBox').classList.remove('hidden'); $('chatMsgs').innerHTML=`<div style="background:#ECFDF5;padding:10px 14px;border-radius:16px 16px 16px 4px;margin:6px 0;max-width:85%">Hello! How can I help?</div><div style="background:#ECFDF5;padding:10px 14px;border-radius:16px 16px 16px 4px;margin:6px 0;max-width:85%">I can come today. What time works?</div>`; }
+function sendChat(){ const v=$('chatInput').value.trim(); if(!v) return; $('chatMsgs').innerHTML += `<div style="background:#0B1220;color:#fff;padding:10px 14px;border-radius:16px 16px 4px 16px;margin:6px 0 6px auto;max-width:85%">${esc(v)}</div><div style="background:#ECFDF5;padding:10px 14px;border-radius:16px 16px 16px 4px;margin:6px 0;max-width:85%">Got it. I will confirm now.</div>`; $('chatInput').value=''; addCoins(2); }
+function claimDaily(){ addCoins(50); alert('Daily bonus claimed. +50 coins'); }
+if(state.user){ $('loginBox').classList.add('hidden'); $('homeBox').classList.remove('hidden'); renderAll(); }
+return { hideSplash, setLang, login, showPage, showJobTab, renderJobs, makeCV, downloadCV, applyJob, saveJob, postJob, topUp, cashOut, renderProfile, saveBio, doSearch, shareApp, inviteFriend, openChat, sendChat, openDept, openProduct, addToCart, buyNow, viewCart, clearCart, checkout, bookRider, confirmRider, bookService, bookLive, likeFeed, openSheet, closeSheet, claimDaily, openAdminGate: ()=>{ if(window.AppAdmin) AppAdmin.show(); } };
+})();
 </script>
-<!-- PART 3 START -->
-<div id="adminBox" class="card hidden" style="border:2px solid #00B04F">
-<h2>👑 CEO Dashboard — SWIFT-GIG</h2>
-<p class="small">Only you see this. 5% earned, users, top app.</p>
-<div style="display:flex;gap:10px;text-align:center">
-<div style="flex:1;background:#F8FAFC;padding:12px;border-radius:12px"><b id="adminUsers">0</b><br><span class="small">Users</span></div>
-<div style="flex:1;background:#ECFDF5;padding:12px;border-radius:12px"><b id="adminEarn">UGX 0</b><br><span class="small">5% Earned</span></div>
-<div style="flex:1;background:#FFFBEB;padding:12px;border-radius:12px"><b id="adminJobs">0</b><br><span class="small">Jobs</span></div>
+
+<section id="adminBox" class="card hidden" style="border:2px solid #00A651">
+<h2>CEO Dashboard</h2>
+<p class="small" style="margin:0 0 12px">Private. Only visible to you.</p>
+<div class="row" style="text-align:center">
+<div style="flex:1;background:#F8FAFC;padding:12px;border-radius:12px"><b id="adminUsers" style="font-size:18px">0</b><br><span class="small">Users</span></div>
+<div style="flex:1;background:#ECFDF5;padding:12px;border-radius:12px"><b id="adminEarn" style="font-size:18px">UGX 0</b><br><span class="small">5% Earned</span></div>
+<div style="flex:1;background:#FFFBEB;padding:12px;border-radius:12px"><b id="adminJobs" style="font-size:18px">0</b><br><span class="small">Jobs</span></div>
 </div>
-<p class="small" id="adminDetail"></p>
-<button class="g" onclick="approvePayouts()">✅ Approve Cash-Outs</button>
-<button class="y" onclick="document.getElementById('adminBox').classList.add('hidden')">Close Dashboard</button>
-</div>
-<div class="card center">
-<h3>⚡ Lite Mode + Install</h3>
-<p class="small">For small phones + small data.</p>
-<button class="d" onclick="toggleLite()" id="liteBtn">⚡ Turn ON Lite Mode</button>
-<button class="g" onclick="installApp()">📱 Install SWIFT-GIG App</button>
-<button class="y" onclick="showAdmin()">👑 Open CEO Dashboard</button>
-<button class="d" onclick="shareApp()">📤 Share SWIFT-GIG to WhatsApp / Forum</button>
+<p class="small" id="adminDetail" style="margin-top:12px"></p>
+<button class="btn btn-primary" onclick="AppAdmin.approvePayouts()">Approve Cash-Outs</button>
+<button class="btn btn-amber" onclick="document.getElementById('adminBox').classList.add('hidden')">Close Dashboard</button>
+</section>
+<div class="card" style="text-align:center">
+<h3>Settings</h3>
+<p class="small" style="margin:0 0 10px">For small phones and low data.</p>
+<button class="btn btn-dark" onclick="AppAdmin.toggleLite()" id="liteBtn">Turn ON Lite Mode</button>
+<button class="btn btn-amber" onclick="AppAdmin.show()">Open CEO Dashboard</button>
+<button class="btn btn-primary" onclick="App.shareApp()">Share SWIFT-GIG</button>
 </div>
 <script>
-let lite=false;let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
-function toggleLite(){lite=!lite;document.getElementById('liteBtn').innerText=lite?'✅ Lite Mode ON — Fast':'⚡ Turn ON Lite Mode';alert(lite?'Lite ON: Fast for small data':'Lite OFF');}
-function installApp(){if(deferredPrompt){deferredPrompt.prompt();}else{alert('To Install: Android Chrome → Menu → Add to Home Screen. iPhone Safari → Share → Add to Home Screen.');}}
-function showAdmin(){document.getElementById('adminBox').classList.remove('hidden');document.getElementById('adminUsers').innerText=(JSON.parse(localStorage.getItem('sg_jobs')||'[]').length+1)+'+';document.getElementById('adminEarn').innerText='UGX '+(Math.floor(wallet*0.05)+125000).toLocaleString();document.getElementById('adminJobs').innerText=JSON.parse(localStorage.getItem('sg_jobs')||'[]').length;document.getElementById('adminDetail').innerText='Tip: Send link to Opportunity Connect Forum Admin now. Every job shared brings new users.';document.getElementById('adminBox').scrollIntoView({behavior:'smooth'});}
-function approvePayouts(){alert('Cash-Outs approved. Workers get MoMo. Your 5% kept safe.');}
-let taps=0;function secretTap(){taps++;if(taps>=5){showAdmin();taps=0;}}
+const AppAdmin = (() => {
+  let lite = false;
+  function show(){
+    const box = document.getElementById('adminBox');
+    if(!box) return;
+    box.classList.remove('hidden');
+    const jobs = JSON.parse(localStorage.getItem('sg_jobs')||'[]');
+    const wallet = JSON.parse(localStorage.getItem('sg_wallet')||'0');
+    document.getElementById('adminUsers').textContent = (jobs.length + 1) + '+';
+    document.getElementById('adminEarn').textContent = 'UGX ' + (Math.floor(Number(wallet)*0.05) + 125000).toLocaleString();
+    document.getElementById('adminJobs').textContent = jobs.length;
+    document.getElementById('adminDetail').textContent = 'Next step: Share your link with your community. Every job shared brings new users.';
+    box.scrollIntoView({behavior:'smooth'});
+  }
+  function approvePayouts(){ alert('Cash-outs approved. Workers receive payment. Your 5% is kept safe.'); }
+  function toggleLite(){
+    lite = !lite;
+    document.body.style.background = lite ? '#FFFFFF' : '#F2F4F7';
+    document.getElementById('liteBtn').textContent = lite ? 'Lite Mode ON — Fast' : 'Turn ON Lite Mode';
+    alert(lite ? 'Lite mode ON: Faster for low data.' : 'Lite mode OFF.');
+  }
+  let taps = 0;
+  // Logo secret tap is wired via App.openAdminGate
+  return { show, approvePayouts, toggleLite };
+})();
 </script>
 </body>
 </html>
